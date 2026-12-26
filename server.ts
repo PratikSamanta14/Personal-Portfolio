@@ -472,6 +472,10 @@ async function startServer() {
         });
 
         if (!resendRes.ok) {
+          console.error(
+            `[contact] Resend rejected the message (HTTP ${resendRes.status}):`,
+            await resendRes.text().catch(() => "")
+          );
           return res
             .status(502)
             .json({ error: `Email delivery failed (HTTP ${resendRes.status}).` });
@@ -508,6 +512,9 @@ async function startServer() {
         });
       }
 
+      console.error(
+        "[contact] Not configured: set RESEND_API_KEY and CONTACT_TO_EMAIL, or CONTACT_WEBHOOK_URL."
+      );
       return res.status(503).json({
         code: "SERVICE_UNCONFIGURED",
         error:
