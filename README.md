@@ -107,7 +107,20 @@ $env:NODE_ENV = "production"
 npm run start
 ```
 
-For a deployment that needs the contact form and GitHub API, use a Node-compatible host that can run `server.ts` and configure the environment variables there. Static-only hosting can serve the frontend, but needs a separate serverless/API implementation for `/api/contact` and `/api/github`.
+## Deploying to Netlify
+
+This project is configured for Netlify with `netlify.toml` and `netlify/server/index.ts`. Netlify serves the Vite build from `dist/` and runs the existing Express server as a Netlify Server for `/api/contact` and `/api/github`. As a result, a separate backend host is not required; the backend runs on Netlify alongside the site.
+
+To deploy:
+
+1. Sign in to Netlify and import `PratikSamanta14/Personal-Portfolio` from GitHub.
+2. Keep the build settings from `netlify.toml` (`npm run build`, publish directory `dist`).
+3. Add any required API keys and contact-delivery variables in the site's server-side environment-variable settings.
+4. Deploy the `main` branch.
+
+The Netlify Server feature is in Early Access as of December 2026. It requires Node.js 24 or newer; the configuration selects Node 24. Review the current Netlify plan limits and server availability before relying on it for a production-critical service. Netlify's build output and environment-variable settings must be configured in the Netlify site; a local `.env` file is not deployed.
+
+If you deploy only the static `dist/` files to any host, the portfolio UI will load, but the GitHub activity API and contact form will not work unless those API routes are also deployed as functions or on a separate backend.
 
 ## Project Structure
 
@@ -127,6 +140,9 @@ For a deployment that needs the contact form and GitHub API, use a Node-compatib
 │   ├── App.tsx                 # Application shell and section order
 │   └── index.css               # Global styles
 ├── server.ts                   # Express API and development/production server
+├── netlify/
+│   └── server/index.ts         # Netlify Server entry point
+├── netlify.toml                # Netlify build and runtime configuration
 ├── vite.config.ts
 ├── package.json
 └── .env.example
