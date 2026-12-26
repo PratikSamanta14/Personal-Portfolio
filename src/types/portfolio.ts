@@ -36,6 +36,13 @@ export interface ProjectCaseStudy {
   contributions: string[];
 }
 
+export interface ProjectScreenshot {
+  src: string;
+  title: string;
+  alt: string;
+  caption: string;
+}
+
 export interface ProjectItem {
   id: string;
   title: string;
@@ -52,6 +59,7 @@ export interface ProjectItem {
     dot: string;
   };
   screenshotUrl?: string;
+  screenshots?: ProjectScreenshot[];
   repoUrl?: string;
   liveUrl?: string;
   publicationUrl?: string;
@@ -76,6 +84,14 @@ export interface AchievementItem {
   category: "Hackathon" | "AI Track";
   date?: string;
   credentialUrl?: string;
+  image?: {
+    src: string;
+    alt: string;
+  };
+  collage?: {
+    src: string;
+    alt: string;
+  }[];
 }
 
 export interface PoemItem {
@@ -84,6 +100,11 @@ export interface PoemItem {
   title: string;
   text?: string;
   writtenNote?: string;
+}
+
+export interface PianoCoverItem {
+  title: string;
+  url: string;
 }
 
 export interface PortfolioConfig {
@@ -108,6 +129,7 @@ export interface PortfolioConfig {
   };
   skills: SkillGroup[];
   projects: ProjectItem[];
+  pianoCovers: PianoCoverItem[];
   experience: ExperienceItem[];
   achievements: AchievementItem[];
   poetry: PoemItem[];

@@ -11,9 +11,11 @@ import { GitHubActivitySection } from "@/components/sections/GitHubActivitySecti
 import { ExperienceSection } from "@/components/sections/ExperienceSection";
 import { AchievementsSection } from "@/components/sections/AchievementsSection";
 import { BeyondLogicSection } from "@/components/sections/BeyondLogicSection";
+import { PianoSection } from "@/components/sections/PianoSection";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { Footer } from "@/components/Footer";
 import { ResumeModal } from "@/components/ResumeModal";
+import { ScrollExperience } from "@/components/ui/ScrollExperience";
 
 export default function App() {
   const [resumeOpen, setResumeOpen] = useState(false);
@@ -29,6 +31,7 @@ export default function App() {
         </a>
 
         <CustomCursor />
+        <ScrollExperience />
         <Navbar onOpenResume={() => setResumeOpen(true)} />
 
         <main id="main-content">
@@ -41,6 +44,7 @@ export default function App() {
           <ExperienceSection />
           <AchievementsSection />
           <BeyondLogicSection />
+          <PianoSection />
           <ContactSection onOpenResume={() => setResumeOpen(true)} />
         </main>
 

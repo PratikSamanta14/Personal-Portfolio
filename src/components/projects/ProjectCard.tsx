@@ -23,7 +23,9 @@ interface ProjectCardProps {
 
 export function ProjectCard({ project, index }: ProjectCardProps) {
   const [expanded, setExpanded] = useState(false);
+  const [activeScreenshotIndex, setActiveScreenshotIndex] = useState(0);
   const { isMobile, prefersReducedMotion } = useDeviceCapabilities();
+  const activeScreenshot = project.screenshots?.[activeScreenshotIndex];
 
   const tiltEnabled = !isMobile && !prefersReducedMotion && !expanded;
 
@@ -153,6 +155,69 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
                     ))}
                   </ul>
                 </div>
+
+                {project.screenshots && activeScreenshot && (
+                  <section
+                    aria-label={`${project.title} screenshots`}
+                    className="space-y-3 pt-1"
+                  >
+                    <div className="flex items-center justify-between gap-3">
+                      <p className={`font-mono font-semibold ${project.accent.text}`}>
+                        Project Screenshots
+                      </p>
+                      <span className="font-mono text-[10px] text-zinc-500">
+                        {String(activeScreenshotIndex + 1).padStart(2, "0")} /{" "}
+                        {String(project.screenshots.length).padStart(2, "0")}
+                      </span>
+                    </div>
+
+                    <figure className="overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950">
+                      <div className="flex min-h-44 max-h-[28rem] items-center justify-center overflow-hidden">
+                        <img
+                          src={activeScreenshot.src}
+                          alt={activeScreenshot.alt}
+                          className="block max-h-[28rem] w-full object-contain"
+                        />
+                      </div>
+                      <figcaption className="border-t border-zinc-800 px-3 py-2.5">
+                        <p className="font-medium text-zinc-200">
+                          {activeScreenshot.title}
+                        </p>
+                        <p className="mt-1 text-zinc-400">
+                          {activeScreenshot.caption}
+                        </p>
+                      </figcaption>
+                    </figure>
+
+                    <div
+                      role="group"
+                      aria-label={`Choose a ${project.title} screenshot`}
+                      className="grid grid-cols-5 gap-2"
+                    >
+                      {project.screenshots.map((screenshot, screenshotIndex) => (
+                        <button
+                          key={screenshot.src}
+                          type="button"
+                          aria-label={`Show ${screenshot.title}`}
+                          aria-pressed={activeScreenshotIndex === screenshotIndex}
+                          onClick={() => setActiveScreenshotIndex(screenshotIndex)}
+                          className={`aspect-video overflow-hidden rounded-md border bg-zinc-950 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 ${
+                            activeScreenshotIndex === screenshotIndex
+                              ? "border-cyan-300"
+                              : "border-zinc-800 hover:border-cyan-400/60"
+                          }`}
+                        >
+                          <img
+                            src={screenshot.src}
+                            alt=""
+                            aria-hidden="true"
+                            className="h-full w-full object-contain"
+                          />
+                        </button>
+                      ))}
+                    </div>
+                  </section>
+                )}
               </div>
             </motion.div>
           )}

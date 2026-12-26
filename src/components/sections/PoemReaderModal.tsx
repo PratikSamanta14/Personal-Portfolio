@@ -138,7 +138,7 @@ export function PoemReaderModal({
               )}
 
               {currentPoem.writtenNote && (
-                <p className="mt-8 text-xs font-mono text-stone-400">
+                <p className="mt-8 text-right font-serif text-lg italic tracking-wide text-[#e2b87b]/90">
                   {currentPoem.writtenNote}
                 </p>
               )}
